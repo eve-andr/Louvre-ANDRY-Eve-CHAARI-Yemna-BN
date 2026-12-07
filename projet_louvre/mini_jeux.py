@@ -7,3 +7,5 @@ def _charger_enigme(identifiant):
         if enigme["id"] == identifiant:
             return enigme
     return {}
+
+def _normaliser(texte)
