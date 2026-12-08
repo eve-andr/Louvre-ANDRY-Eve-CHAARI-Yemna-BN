@@ -1,4 +1,6 @@
 from utils import charger_fichier
+from utils import trier
+from personnages import CODES
 def choisir_indices(type_affaire):
     if type_affaire == "faux_vol":
         L = ["I01", "I07", "I09", "I10"]
@@ -107,3 +109,22 @@ def analyser(detective, verite):
     detective["hypotheses"] = hypotheses
 
     return scores
+
+def afficher_cartes(detective, verite):
+    cartes = cartes_trouvees(detective, verite)
+
+    if len(cartes) == 0:
+        print("Aucun indice découvert.")
+    else:
+        for carte in cartes:
+            print(carte["id"], "-", carte["titre"])
+            print(carte["texte"])
+            print()
+
+def afficher_scores(scores):
+    classement = trier(scores)
+
+    print("Scores de suspicion :")
+
+    for code, score in classement:
+        print(CODES[code], ":", score, "/100")
