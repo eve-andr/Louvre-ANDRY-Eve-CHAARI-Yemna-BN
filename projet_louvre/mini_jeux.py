@@ -18,3 +18,17 @@ def enigme_logique(detective):
     print(enigme["question"])
     tentatives = 3
     while tentatives > 0:
+        saisie = input("Code (3 chiffres) : ").strip()
+        if not (saisie.isdigit() and len(saisie) == 3):
+            print("Saisie invalide : entrez exactement 3 chiffres.")
+            continue
+        if _normaliser(saisie) == _normaliser(enigme["reponse"]):
+            print("Bien vu ! Le voyant passe au vert.")
+            detective["score"] += 10
+            return True
+        tentatives -= 1
+        if tentatives > 0:
+            print(f"Code refusé ({tentatives} tentative(s) restante(s)). Indice : {enigme['indice']}")
+    print("Trois échecs : vous forcez la porte avec un pied-de-biche.")
+    detective["score"] -= 10
+    return False
