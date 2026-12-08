@@ -1,3 +1,4 @@
+from utils import charger_fichier
 def choisir_indices(type_affaire):
     if type_affaire == "faux_vol":
         L = ["I01", "I07", "I09", "I10"]
@@ -57,3 +58,18 @@ def _cibles(role, verite):
             innocente.append(code)
 
     return implique, innocente
+def cartes_trouvees(detective, verite):
+    indices = charger_fichier("indices.json")
+    cartes = []
+
+    for indice in indices:
+        if indice["id"] in detective["indices_trouves"]:
+            implique, innocente = _cibles(indice["role"], verite)
+
+            indice["implique"] = implique
+            indice["innocente"] = innocente
+
+            cartes.append(indice)
+
+    return cartes
+
