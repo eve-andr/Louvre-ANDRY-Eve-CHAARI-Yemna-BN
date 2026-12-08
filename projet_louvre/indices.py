@@ -73,3 +73,37 @@ def cartes_trouvees(detective, verite):
 
     return cartes
 
+def analyser(detective, verite):
+    scores = {}
+
+    for code in verite["scores_de_base"]:
+        scores[code] = verite["scores_de_base"][code]
+
+    cartes = cartes_trouvees(detective, verite)
+
+    for carte in cartes:
+        for code in carte["implique"]:
+            scores[code] = scores[code] + 15
+
+        for code in carte["innocente"]:
+            scores[code] = scores[code] - 20
+
+    for code in scores:
+        if scores[code] > 100:
+            scores[code] = 100
+        elif scores[code] < 0:
+            scores[code] = 0
+
+    hypotheses = []
+
+    for code in scores:
+        if scores[code] >= 70:
+            hypotheses.append(code + " est très suspect")
+        elif scores[code] >= 45:
+            hypotheses.append(code + " est à interroger en priorité")
+        elif scores[code] <= 10:
+            hypotheses.append(code + " est quasiment innocenté")
+
+    detective["hypotheses"] = hypotheses
+
+    return scores
