@@ -15,3 +15,9 @@ remplacer_rapport("Le coupable a ete identifie.")
 scores = {"V01": 5, "V02": 12, "V03": 3, "V04": 8}
 print(trier(scores))
 print(choisir_indices("faux_vol"))
+
+from enquete import trouver_personne
+
+print(trouver_personne("V03"))
+print(trouver_personne("E02"))
+print(trouver_personne("X99"))
