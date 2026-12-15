@@ -21,3 +21,7 @@ from enquete import trouver_personne
 print(trouver_personne("V03"))
 print(trouver_personne("E02"))
 print(trouver_personne("X99"))
+
+from sauvegarde import verifier
+
+print(verifier())
