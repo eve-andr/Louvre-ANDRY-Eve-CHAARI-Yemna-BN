@@ -3,6 +3,12 @@ from utils import charger_fichier, noter_au_journal
 from utils import noter_au_journal
 from enigmes import enigme_logique
 
+from personnages import VISITEURS, EMPLOYES, CODES
+from enquete import interroger, trouver_personne
+from mini_jeux import mots_cles
+from utils import noter_au_journal
+
+
 def _relever_indice(detective, code, verite):
     if code in choisir_indices(verite["type_affaire"]):
         if code not in detective["indices_trouves"]:
@@ -70,3 +76,60 @@ def _chapitre1(detective, contexte, verite):
         print()
         entrer()
         detective["chapitre"] = 3
+
+def _chapitre3(detective, contexte, verite):
+    print("=" * 62)
+    print("CHAPITRE 3 — INTERROGATOIRES")
+    print("=" * 62)
+    print()
+    print("Sept visiteurs étaient présents au musée durant la nuit :")
+    for code, nom, role in VISITEURS:
+        print(" ", code, "—", nom, "(" + role + ")")
+    print()
+    print("Cinq employés étaient de service :")
+    for code, nom, role in EMPLOYES:
+        print(" ", code, "—", nom, "(" + role + ")")
+    print()
+    print("Interrogez les personnes une à une. Tapez un code (V01 à V07, E01 à")
+    print("E05), 'aide' pour rappeler la liste, ou 'suite' pour passer au chapitre")
+    print("suivant.")
+    print()
+
+    saisie = input("Code : ").strip().upper()
+    while saisie != "SUITE":
+        if saisie == "AIDE":
+            print("  Visiteurs : V01 à V07. Employés : E01 à E05.")
+        elif saisie in CODES:
+            categorie, nom, role = trouver_personne(saisie)
+            print()
+            print("Vous interrogez", nom + ",", role, "(présent(e) hier soir).")
+            interroger(detective, saisie, verite, contexte)
+            print()
+        else:
+            print("  Code inconnu. Tapez 'aide' pour voir la liste.")
+        saisie = input("Code : ").strip().upper()
+
+    print()
+    print("Avant de quitter le musée, un gardien vous remet le registre de nuit")
+    print("retrouvé sur une clé USB dans le bureau de la sécurité.")
+    _relever_indice(detective, "I03", verite)
+    if "I03" in detective["indices_trouves"]:
+        print("  [+ Indice I03 ajouté à votre dossier]")
+    print()
+
+    if mots_cles(detective):
+        _relever_indice(detective, "I04", verite)
+        if "I04" in detective["indices_trouves"]:
+            print("  [+ Indice I04 ajouté à votre dossier]")
+    else:
+        print("Le registre reste inexploitable.")
+    print()
+
+    _relever_indice(detective, "I05", verite)
+    if "I05" in detective["indices_trouves"]:
+        print("En recoupant les déclarations, vous repérez une contradiction nette.")
+        print("  [+ Indice I05 ajouté à votre dossier]")
+
+    noter_au_journal("Chapitre 3 : interrogatoires terminés, " + str(len(contexte["interroges"])) + " personne(s) interrogée(s)")
+    entrer()
+    detective["chapitre"] = 4
