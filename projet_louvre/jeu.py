@@ -1,12 +1,12 @@
 from indices import choisir_indices
 from utils import charger_fichier, noter_au_journal
-from utils import noter_au_journal
-from enigmes import enigme_logique
 
 from personnages import VISITEURS, EMPLOYES, CODES
 from enquete import interroger, trouver_personne
 from mini_jeux import mots_cles
-from utils import noter_au_journal
+
+from indices import afficher_cartes, analyser, afficher_scores
+from mini_jeux import incoherence
 
 
 def _relever_indice(detective, code, verite):
@@ -133,3 +133,38 @@ def _chapitre3(detective, contexte, verite):
     noter_au_journal("Chapitre 3 : interrogatoires terminés, " + str(len(contexte["interroges"])) + " personne(s) interrogée(s)")
     entrer()
     detective["chapitre"] = 4
+
+
+
+def _chapitre4(detective, contexte, verite):
+    print("=" * 62)
+    print("CHAPITRE 4 — ANALYSE DES INDICES")
+    print("=" * 62)
+    print()
+    print("Le laboratoire et le service vidéo rendent leurs conclusions :")
+    for code in ["I02", "I06", "I08"]:
+        avant = len(detective["indices_trouves"])
+        _relever_indice(detective, code, verite)
+        if len(detective["indices_trouves"]) > avant:
+            print("  [+ Indice", code, "ajouté à votre dossier]")
+    print()
+
+    afficher_cartes(detective, verite)
+    print()
+
+    print("Un détail vous chiffonne dans le dossier. Examinez les incohérences.")
+    print()
+    if incoherence(detective, verite):
+        print("Incohérence identifiée : vous savez désormais interpréter ces éléments.")
+    print()
+
+    print("Vous confrontez chaque indice aux emplois du temps : les scores de")
+    print("suspicion évoluent.")
+    print()
+    scores = analyser(detective, verite)
+    afficher_scores(scores)
+    print()
+
+    noter_au_journal("Chapitre 4 : analyse des indices et recalcul des scores de suspicion.")
+    detective["chapitre"] = 5
+    entrer()
