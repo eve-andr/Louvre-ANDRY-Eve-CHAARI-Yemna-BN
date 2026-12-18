@@ -1,5 +1,5 @@
 from indices import choisir_indices
-from utils import charger_fichier, noter_au_journal
+from utils import charger_fichier, noter_au_journal, ecrire_json
 
 from personnages import VISITEURS, EMPLOYES, CODES
 from enquete import interroger, trouver_personne
@@ -8,6 +8,14 @@ from mini_jeux import mots_cles
 from indices import afficher_cartes, analyser, afficher_scores
 from mini_jeux import incoherence
 
+import random
+
+
+
+
+
+def entrer():
+    input("Appuie sur Entrée pour continuer...")
 
 def _relever_indice(detective, code, verite):
     if code in choisir_indices(verite["type_affaire"]):
@@ -168,3 +176,4 @@ def _chapitre4(detective, contexte, verite):
     noter_au_journal("Chapitre 4 : analyse des indices et recalcul des scores de suspicion.")
     detective["chapitre"] = 5
     entrer()
+
