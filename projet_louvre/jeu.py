@@ -22,6 +22,40 @@ def _relever_indice(detective, code, verite):
         if code not in detective["indices_trouves"]:
             detective["indices_trouves"].append(code)
 
+def _generer_partie():
+    type_affaire = random.choice(["voleur_unique", "voleur_complice", "mise_en_scene", "faux_vol"])
+    coupable = None
+    complice = None
+    innocente = None
+
+    if type_affaire != "faux_vol":
+        coupable = random.choice(VISITEURS)[0]
+    if type_affaire == "voleur_complice":
+        complice = random.choice(EMPLOYES)[0]
+    if type_affaire == "mise_en_scene":
+        innocente = random.choice(VISITEURS)[0]
+        while innocente == coupable:
+            innocente = random.choice(VISITEURS)[0]
+
+    scores_de_base = {}
+    for personne in VISITEURS + EMPLOYES:
+        scores_de_base[personne[0]] = random.randint(10, 40)
+
+    vol_au_depart = 0
+    for objet in charger_fichier("objets_voles.json"):
+        if objet["categorie"] == "bijou":
+            vol_au_depart = vol_au_depart + objet["valeur_estimee"]
+
+    verite = {
+        "coupable_principal": coupable,
+        "complice": complice,
+        "type_affaire": type_affaire,
+        "innocente": innocente,
+        "vol_au_depart": vol_au_depart,
+        "scores_de_base": scores_de_base
+    }
+    ecrire_json(verite, "verite_partie.json")
+    return verite
 
 
 def _chapitre1(detective, contexte, verite):
