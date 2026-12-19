@@ -57,6 +57,15 @@ def _generer_partie():
     ecrire_json(verite, "verite_partie.json")
     return verite
 
+def _afficher_etat(detective, verite):
+    noms = []
+    for code in detective["suspects_identifies"]:
+        noms.append(CODES[code])
+    print("--- État de l'enquête — Chapitre", detective["chapitre"], "---")
+    print("Score du détective :", detective["score"])
+    print("Suspects identifiés (" + str(len(noms)) + "/" + str(len(VISITEURS)) + ") :", ", ".join(noms))
+    print("Indices trouvés (" + str(len(detective["indices_trouves"])) + "/7) :", ", ".join(detective["indices_trouves"]))
+
 
 def _chapitre1(detective, contexte, verite):
     print("=" * 62)
