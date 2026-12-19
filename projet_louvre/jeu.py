@@ -66,6 +66,10 @@ def _afficher_etat(detective, verite):
     print("Suspects identifiés (" + str(len(noms)) + "/" + str(len(VISITEURS)) + ") :", ", ".join(noms))
     print("Indices trouvés (" + str(len(detective["indices_trouves"])) + "/7) :", ", ".join(detective["indices_trouves"]))
 
+def _relever_indice(detective, code, verite):
+    if code in choisir_indices(verite["type_affaire"]) and code not in detective["indices_trouves"]:
+        detective["indices_trouves"].append(code)
+
 
 def _chapitre1(detective, contexte, verite):
     print("=" * 62)
