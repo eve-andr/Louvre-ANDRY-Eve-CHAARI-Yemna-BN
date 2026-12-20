@@ -224,3 +224,38 @@ def _chapitre4(detective, contexte, verite):
     detective["chapitre"] = 5
     entrer()
 
+
+
+
+def debuter_enquete(detective):
+    contexte = {"interroges": []}
+    verite = None
+
+    if verifier():
+        reponse = input("Une partie sauvegardée existe. Veux-tu la reprendre ? (o/n) ").strip().lower()
+        while reponse != "o" and reponse != "n":
+            reponse = input("Réponds par 'o' ou 'n' : ").strip().lower()
+        if reponse == "o":
+            detective, contexte, verite = charger()
+            print("Partie reprise, bon retour Détective", detective["nom"], "!")
+            _afficher_etat(detective, verite)
+            entrer()
+
+    if verite is None:
+        verite = _generer_partie()
+
+    while detective["chapitre"] < 6:
+        if detective["chapitre"] == 1:
+            _chapitre1(detective, contexte, verite)
+        elif detective["chapitre"] == 2:
+            _chapitre2(detective, contexte, verite)
+        elif detective["chapitre"] == 3:
+            _chapitre3(detective, contexte, verite)
+        elif detective["chapitre"] == 4:
+            _chapitre4(detective, contexte, verite)
+        elif detective["chapitre"] == 5:
+            _chapitre5(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+
+    _chapitre6(detective, contexte, verite)
+    effacer()
